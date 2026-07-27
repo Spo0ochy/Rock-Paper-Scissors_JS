@@ -32,28 +32,45 @@ const playRound = (humanChoice, computerChoice) => {
             computerScore++;
         }
         else {
-            console.log("You won! Rock beats Scissors!");
+            console.log("You win! Rock beats Scissors!");
             humanScore++;
         }
     }
     else if (humanChoice === "paper") {
         if (computerChoice === "scissors") {
-            console.log("You lost! Scissors beats paper!");
+            console.log("You lose! Scissors beats paper!");
             computerScore++;
         }
         else {
-            console.log("You won! Paper beats rock!");
+            console.log("You win! Paper beats rock!");
             humanScore++;
         }
     }
     else if (humanChoice === "scissors") {
         if (computerChoice === "rock") {
-            console.log("You lost! Rock beats scissors!");
+            console.log("You lose! Rock beats scissors!");
             computerScore++;
         }
         else {
-            console.log("You won! Scissors beats paper!");
+            console.log("You win! Scissors beats paper!");
             humanScore++;
         }
     }
 }
+
+const playGame = () => {
+    let humanChoice;
+    let computerChoice;
+
+    // I will use a loop here to play 5 times
+    for (let i = 0; i < 5; i++) {
+        humanChoice = getHumanChoice();
+        computerChoice = getComputerChoice();
+
+        playRound(humanChoice, computerChoice);
+
+        console.log(`You : ${humanScore} - Computer : ${computerScore}`);
+    }
+}
+
+playGame();
