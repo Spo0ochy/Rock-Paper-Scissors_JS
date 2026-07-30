@@ -10,29 +10,35 @@
 <body>
     <h1>Rock Paper Scissors</h1>
 
-    <div class="displayChoice">
-        <div class="player">
-            <p>Player (You)</p>
-            <img src="img/pierre.png" alt="A hand choosing to play rock" width="100px">
+    <div class="wrapper">
+        <div class="displayChoice">
+            <div class="player">
+                <p>Player (You)</p>
+                <img src="img/pierre.png" alt="A hand choosing to play rock" width="100px">
+            </div>
+            <p id="versus">VS</p>
+            <div class="computer">
+                <p>Computer</p>
+                <img src="img/pierre.png" alt="A hand choosing to play rock" width="100px">
+            </div>
         </div>
-        <div class="computer">
-            <p>Computer</p>
-            <img src="img/pierre.png" alt="A hand choosing to play rock" width="100px">
+    
+        <div class="selectChoice">
+            <p>What do you choose ?</p>
+            <div class="inputChoice">
+                <button>Rock</button>
+                <button>Paper</button>
+                <button>Scissors</button>
+            </div>
         </div>
-    </div>
-
-    <div class="selectChoice">
-        <p>What do you choose ?</p>
-        <button>Rock</button>
-        <button>Paper</button>
-        <button>Scissors</button>
-    </div>
-
-    <div class="score">
-        <p><span id="playerScore"></span> - <span class="computerScore"></span></p>
+    
+        <div class="score">
+            <p><span id="playerScore"></span> - <span class="computerScore"></span></p>
+        </div>
     </div>
 
     <footer>
+        Credits for the images : 
         <a href="https://www.flaticon.com/fr/icones-gratuites/pierre-papier-ciseaux" title="pierre papier ciseaux icônes">Pierre papier ciseaux icônes créées par Magnific - Flaticon</a>
     </footer>
 </body>
