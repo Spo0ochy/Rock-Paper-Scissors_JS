@@ -4,9 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
-    <script src="index.js" type="module"></script>
+    <!-- <script src="index.js" type="module" defer></script> -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>This entire game is played on the console. You can inspect or tap <strong>F12</strong>.</h1>
+    <h1>Rock Paper Scissors</h1>
+
+    <div class="displayChoice">
+        <div class="player">
+            <p>Player (You)</p>
+            <img src="img/pierre.png" alt="A hand choosing to play rock" width="100px">
+        </div>
+        <div class="computer">
+            <p>Computer</p>
+            <img src="img/pierre.png" alt="A hand choosing to play rock" width="100px">
+        </div>
+    </div>
+
+    <div class="selectChoice">
+        <p>What do you choose ?</p>
+        <button>Rock</button>
+        <button>Paper</button>
+        <button>Scissors</button>
+    </div>
+
+    <div class="score">
+        <p><span id="playerScore"></span> - <span class="computerScore"></span></p>
+    </div>
+
+    <footer>
+        <a href="https://www.flaticon.com/fr/icones-gratuites/pierre-papier-ciseaux" title="pierre papier ciseaux icônes">Pierre papier ciseaux icônes créées par Magnific - Flaticon</a>
+    </footer>
 </body>
 </html>
