@@ -94,9 +94,6 @@ const playGame = (e) => {
     let computerChoice = getComputerChoice();
     let humanChoice = e.target.textContent.toLowerCase();
     
-    console.log(computerChoice);
-    console.log(humanChoice);
-    
     playRound(humanChoice, computerChoice);
     
     showPlayerScore.textContent = humanScore;
@@ -121,7 +118,7 @@ const resetGame = () => {
         showComputerScore.textContent = computerScore;
 
         para.textContent = "What do you choose?";
-        button.forEach(button => button.style.display="flex")
+        button.forEach(button => button.style.display="block")
         resetButton.style.display = "none";
 
         result.textContent = "";
