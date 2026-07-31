@@ -61,6 +61,15 @@ h1 {
     align-items: center;
 }
 
+.selectChoice h1 {
+    margin: 0;
+    display: none;
+}
+
+#reset {
+    display: none;
+}
+
 .inputChoice {
     display: flex;
     gap: 16px;

@@ -11,7 +11,13 @@ const showComputerScore = document.querySelector("#computerScore");
 showPlayerScore.textContent = humanScore;
 showComputerScore.textContent = computerScore;
 
-const button = document.querySelectorAll("button");
+const button = document.querySelectorAll(".rps");
+const resetButton = document.querySelector("#reset");
+
+const para = document.querySelector(".selectChoice p");
+
+const victory = document.querySelector("#victory");
+const lose = document.querySelector("#lose");
 
 const playRound = (humanChoice, computerChoice) => {
     const paraResult = document.createElement("p");
@@ -84,25 +90,47 @@ const getComputerChoice = () => {
     return choice;
 }
 
-const handleClick = (e) => {
+const playGame = (e) => {
     let computerChoice = getComputerChoice();
-        let humanChoice = e.target.textContent.toLowerCase();
+    let humanChoice = e.target.textContent.toLowerCase();
+    
+    console.log(computerChoice);
+    console.log(humanChoice);
+    
+    playRound(humanChoice, computerChoice);
+    
+    showPlayerScore.textContent = humanScore;
+    showComputerScore.textContent = computerScore;
+    
+    if (humanScore === 5 || computerScore === 5) {
+        if (humanScore > computerScore) victory.style.display = "block";
+        else lose.style.display = "block";
+        resetGame();
+    }
+}
 
-        console.log(computerChoice);
-        console.log(humanChoice);
+const resetGame = () => {
+    button.forEach(button => button.style.display="none");
+    resetButton.style.display = "block";
+    para.textContent = "Reset?";
 
-        playRound(humanChoice, computerChoice);
-
+    resetButton.addEventListener("click", e => {
+        humanScore = 0;
+        computerScore = 0;
         showPlayerScore.textContent = humanScore;
         showComputerScore.textContent = computerScore;
 
-        if (humanScore === 5 || computerScore === 5) {
-            button.forEach(button => {
-                button.removeEventListener("click", handleClick);
-            })
-        }
+        para.textContent = "What do you choose?";
+        button.forEach(button => button.style.display="flex")
+        resetButton.style.display = "none";
+
+        result.textContent = "";
+
+        victory.style.display = "none";
+        lose.style.display = "none";
+    })
 }
 
 button.forEach(button => {
-    button.addEventListener("click", handleClick);
+    button.addEventListener("click", playGame);
 })
