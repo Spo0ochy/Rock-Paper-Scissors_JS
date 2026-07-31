@@ -84,9 +84,8 @@ const getComputerChoice = () => {
     return choice;
 }
 
-button.forEach(button => {
-    button.addEventListener("click", e => {
-        let computerChoice = getComputerChoice();
+const handleClick = (e) => {
+    let computerChoice = getComputerChoice();
         let humanChoice = e.target.textContent.toLowerCase();
 
         console.log(computerChoice);
@@ -96,5 +95,14 @@ button.forEach(button => {
 
         showPlayerScore.textContent = humanScore;
         showComputerScore.textContent = computerScore;
-    })
+
+        if (humanScore === 5 || computerScore === 5) {
+            button.forEach(button => {
+                button.removeEventListener("click", handleClick);
+            })
+        }
+}
+
+button.forEach(button => {
+    button.addEventListener("click", handleClick);
 })
