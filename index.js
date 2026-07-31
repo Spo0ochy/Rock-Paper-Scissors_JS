@@ -1,6 +1,9 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const humanHand = document.querySelector("#playerHand");
+const computerHand = document.querySelector("#computerHand");
+
 const result = document.querySelector(".result");
 const showPlayerScore = document.querySelector("#playerScore");
 const showComputerScore = document.querySelector("#computerScore");
@@ -12,6 +15,22 @@ const button = document.querySelectorAll("button");
 
 const playRound = (humanChoice, computerChoice) => {
     const paraResult = document.createElement("p");
+
+    if (humanChoice === "rock") {
+        humanHand.setAttribute("src", "img/pierre.png");
+    } else if (humanChoice === "paper") {
+        humanHand.setAttribute("src", "img/papier.png");
+    } else if (humanChoice === "scissors") {
+         humanHand.setAttribute("src", "img/ciseaux.png");
+    }
+
+    if (computerChoice === "rock") {
+        computerHand.setAttribute("src", "img/pierre.png");
+    } else if (computerChoice === "paper") {
+        computerHand.setAttribute("src", "img/papier.png");
+    } else if (computerChoice === "scissors") {
+         computerHand.setAttribute("src", "img/ciseaux.png");
+    }
 
     if (humanChoice === computerChoice) {
         paraResult.textContent = "Tie!";

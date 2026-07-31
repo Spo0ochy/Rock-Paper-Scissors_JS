@@ -89,6 +89,16 @@ button:active {
     font-weight: 800;
 }
 
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.result p {
+    margin: 0;
+}
+
 footer {
     background-color: lightgray;
     width: 100%;
