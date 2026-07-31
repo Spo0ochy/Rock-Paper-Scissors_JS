@@ -1,4 +1,60 @@
-// Get computer choice randomly, either rock, paper or scissors
+let humanScore = 0;
+let computerScore = 0;
+
+const result = document.querySelector(".result");
+const showPlayerScore = document.querySelector("#playerScore");
+const showComputerScore = document.querySelector("#computerScore");
+
+showPlayerScore.textContent = humanScore;
+showComputerScore.textContent = computerScore;
+
+const button = document.querySelectorAll("button");
+
+const playRound = (humanChoice, computerChoice) => {
+    const paraResult = document.createElement("p");
+
+    if (humanChoice === computerChoice) {
+        paraResult.textContent = "Tie!";
+        result.append(paraResult);
+    }
+    else if (humanChoice === "rock") {
+        if (computerChoice === "paper") {
+            paraResult.textContent = "You lose! Paper beats rock!";
+            result.append(paraResult);
+            computerScore++;
+        }
+        else {
+            paraResult.textContent = "You win! Rock beats Scissors!";
+            result.append(paraResult);
+            humanScore++;
+        }
+    }
+    else if (humanChoice === "paper") {
+        if (computerChoice === "scissors") {
+            paraResult.textContent = "You lose! Scissors beats paper!";
+            result.append(paraResult);
+            computerScore++;
+        }
+        else {
+            paraResult.textContent = "You win! Paper beats rock!";
+            result.append(paraResult);
+            humanScore++;
+        }
+    }
+    else if (humanChoice === "scissors") {
+        if (computerChoice === "rock") {
+            paraResult.textContent = "You lose! Rock beats scissors!";
+            result.append(paraResult);
+            computerScore++;
+        }
+        else {
+            paraResult.textContent = "You win! Scissors beats paper!";
+            result.append(paraResult);
+            humanScore++;
+        }
+    }
+}
+
 const getComputerChoice = () => {
     let rnd = Math.floor(Math.random() * 3) + 1;
 
@@ -9,68 +65,17 @@ const getComputerChoice = () => {
     return choice;
 }
 
-// Get the player choice
-// Here we assume that they can only prompt correct values, we won't handle the other cases
-const getHumanChoice = () => prompt("Rock, paper or scissors ?");
+button.forEach(button => {
+    button.addEventListener("click", e => {
+        let computerChoice = getComputerChoice();
+        let humanChoice = e.target.textContent.toLowerCase();
 
-// The scores
-let humanScore = 0;
-let computerScore = 0;
-
-// The round
-const playRound = (humanChoice, computerChoice) => {
-    // Manage case sensitivity, it will be in lower case 
-    humanChoice = humanChoice.toLowerCase();
-
-    // Wins-loses situations
-    if (humanChoice === computerChoice) {
-        console.log("Tie!");
-    }
-    else if (humanChoice === "rock") {
-        if (computerChoice === "paper") {
-            console.log("You lose! Paper beats rock!");
-            computerScore++;
-        }
-        else {
-            console.log("You win! Rock beats Scissors!");
-            humanScore++;
-        }
-    }
-    else if (humanChoice === "paper") {
-        if (computerChoice === "scissors") {
-            console.log("You lose! Scissors beats paper!");
-            computerScore++;
-        }
-        else {
-            console.log("You win! Paper beats rock!");
-            humanScore++;
-        }
-    }
-    else if (humanChoice === "scissors") {
-        if (computerChoice === "rock") {
-            console.log("You lose! Rock beats scissors!");
-            computerScore++;
-        }
-        else {
-            console.log("You win! Scissors beats paper!");
-            humanScore++;
-        }
-    }
-}
-
-const playGame = () => {
-    let humanChoice;
-    let computerChoice;
-
-    // I will use a loop here to play 5 times
-    for (let i = 0; i < 5; i++) {
-        humanChoice = getHumanChoice();
-        computerChoice = getComputerChoice();
+        console.log(computerChoice);
+        console.log(humanChoice);
 
         playRound(humanChoice, computerChoice);
 
-        console.log(`You : ${humanScore} - Computer : ${computerScore}`);
-    }
-}
-
-playGame();
+        showPlayerScore.textContent = humanScore;
+        showComputerScore.textContent = computerScore;
+    })
+})
